@@ -34,3 +34,34 @@ class Solution {
         return ans;
     }
 }
+
+
+
+
+
+public static void printLevelOrder(Node root) {
+        if (root == null) return;
+
+        Queue<Node> queue = new LinkedList<>();
+        queue.add(root);
+
+        while (!queue.isEmpty()) {
+            // Number of nodes at the current level
+            int levelSize = queue.size();
+
+            // Process all nodes for the current level
+            for (int i = 0; i < levelSize; i++) {
+                Node current = queue.remove();
+                System.out.print(current.data + " ");
+
+                if (current.left != null) {
+                    queue.add(current.left);
+                }
+                if (current.right != null) {
+                    queue.add(current.right);
+                }
+            }
+            // Move to the next line after finishing the current level
+            System.out.println();
+        }
+    }
