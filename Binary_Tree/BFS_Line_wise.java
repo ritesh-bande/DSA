@@ -1,29 +1,36 @@
-public void printLevelOrderLineByLine(Node root) {
-    if (root == null) {
-        return;
+/*class Node
+{
+    int data;
+    Node left, right;
+
+    Node(int item)
+    {
+        data = item;
+        left = right = null;
     }
+}*/
 
-    Queue<Node> q = new LinkedList<>();
-    q.add(root);
-
-    while (!q.isEmpty()) {
-        // Number of nodes at the current level
-        int levelSize = q.size();
-
-        // Process all nodes for the current level
-        for (int i = 0; i < levelSize; i++) {
-            Node f = q.remove();
-            System.out.print(f.data + " ");
-
-            if (f.left != null) {
-                q.add(f.left);
+class Solution {
+    public ArrayList<ArrayList<Integer>> levelOrder(Node root) {
+        //  code here
+        ArrayList<ArrayList<Integer>> ans=new ArrayList<>();
+        if(root==null)return ans;
+     
+        Queue<Node> q=new LinkedList<>();
+        q.add(root);
+        while(q.size()>0){
+            ArrayList<Integer> arr=new ArrayList<>();
+            int currlevel=q.size();
+            
+            for(int i=0;i<currlevel;i++){
+                Node f=q.remove();
+                arr.add(f.data);
+                if(f.left!=null)q.add(f.left);
+                if(f.right!=null)q.add(f.right);
             }
-            if (f.right != null) {
-                q.add(f.right);
-            }
+            ans.add(arr);
+            
         }
-        
-        // Move to the next line after finishing the current level
-        System.out.println();
+        return ans;
     }
 }
